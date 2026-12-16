@@ -1,33 +1,419 @@
 <!DOCTYPE html>
-<!-- © 2026 Obsidian Creative Studio. All rights reserved. Personal use only — no resale, redistribution, sharing, sublicensing, or reposting of this tool or its content, in whole or in part, without prior written permission. --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Prompt Builder Lite — Same Character Every Clip</title>
-<meta name="description" content="Free lite character consistency prompt builder: 1 character, 3 chained clips. Full Creator Toolkit in the Complete Creator Stack.">
-<style>*{box-sizing:border-box}body{margin:0;background:#0a0a0c;color:#f5efe0;font-family:system-ui,sans-serif}.wrap{max-width:980px;margin:auto;padding:20px 16px 48px}h1{font-family:Georgia,serif;font-size:clamp(28px,6vw,46px);color:#e8c877;margin:8px 0}.sub{color:#cfc6ad}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}.card{background:#141418;border:1px solid #3a3222;border-radius:16px;padding:16px}label{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#e8c877;margin:14px 0 6px}input,textarea,select{width:100%;background:#0f0f12;color:#fff;border:1px solid #444;border-radius:10px;padding:12px;font-size:16px}textarea{min-height:70px}button{background:#e8c877;color:#111;border:0;border-radius:999px;padding:13px 20px;font-weight:800;cursor:pointer}.copy{background:#26262c;color:#e8c877;border:1px solid #e8c877;padding:8px 14px}.out{background:#0f0f12;border:1px solid #333;border-radius:12px;padding:14px;white-space:pre-wrap;line-height:1.55;margin:8px 0 18px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#e8c877}.lock{border:2px solid #e8c877;background:linear-gradient(160deg,#241d0d,#141418 60%);border-radius:16px;padding:22px;margin-top:18px}.lock h2{color:#e8c877;margin-top:0}.lock li{margin:8px 0;color:#e9dfc4}.cta{display:block;text-align:center;background:#e8c877;color:#111;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:14px}.cta.alt{background:transparent;color:#e8c877;border:1px solid #e8c877}.badge{display:inline-block;background:#e8c877;color:#111;font-weight:900;padding:4px 12px;border-radius:999px;font-size:12px;text-transform:uppercase}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e8c877;color:#111;padding:10px 18px;border-radius:999px;font-weight:800;display:none}</style><meta name="copyright" content="Obsidian Creative Studio 2026. Personal use only; no resale or redistribution."></head><body><div class="wrap">
-<span class="badge">Free lite</span>
-<h1>Prompt Builder Lite</h1><p class="sub">Same character. Every clip. 1 character, 3 chained clips — free. The full fight system is in the Creator Toolkit.</p>
-<div class="grid"><section class="card">
-<label>Character name</label><input id="n1" value="Obsidian">
-<label>Character lock — never changes</label><textarea id="l1">helmeted black segmented armor, glowing blue eyes, cape intact</textarea>
-<label>Scene / location</label><input id="scene" value="rain-soaked rooftop at night">
-<label>Clip 1 action</label><textarea id="a1">Obsidian lands on the rooftop and faces the camera, cape settling</textarea>
-<label>Clip 2 action</label><textarea id="a2">Obsidian charges forward with a heavy strike</textarea>
-<label>Clip 3 action</label><textarea id="a3">Obsidian powers up, blue energy crackling around the armor</textarea>
-<label>Camera</label><select id="camera"><option selected>wide establishing shot</option><option>medium shot</option><option>low angle hero shot</option></select>
-<label>Art style</label><select id="style"><option selected>90s anime OVA, deep blacks, rich cel color, film grain</option><option>modern anime, clean lines, cinematic lighting</option></select>
-<p><button id="build">Build my 3 prompts</button></p>
-</section>
-<section class="card"><div class="row"><h2>Your prompts</h2><button class="copy" id="copyAll">Copy all</button></div><div id="outputs"></div>
-<p>Generate clip 1, screenshot its last frame, use it as clip 2's start frame, repeat.</p>
-</section></div>
-<section class="lock"><h2>🔒 Want the full fight?</h2>
-<p>This lite version proves the chain works. The full Creator Toolkit unlocks:</p>
-<ul><li><strong>2 characters</strong> with locks that never drift — hero vs villain</li>
-<li><strong>Up to 6 chained clips</strong> per fight</li>
-<li><strong>Fight Script Builder</strong> — outline, narration, and clip prompts in one click</li>
-<li><strong>Negative prompt</strong> that stops redesigns, extra limbs, and watermarks</li>
-<li>Both Formula Kits: video formula + avatar blueprint, templates, checklists</li></ul>
-<a class="cta" href="https://payhip.com/b/Nuq1F">Get the Complete Creator Stack — $69 (save $9)</a>
-<a class="cta alt" href="https://the1obsidian.github.io/obsidian-shop/">See everything in the shop</a>
-<p style="color:#cfc6ad">Kits separately: <a href="https://payhip.com/b/VCYy3">YouTube Formula Kit $29</a> · <a href="https://payhip.com/b/DpsTb">Avatar Formula Kit $49</a></p>
-</section></div><footer style="margin-top:28px;padding-top:16px;border-top:1px solid #3a3222;color:#9a8f73;font-size:13px;line-height:1.6;text-align:center">© 2026 Obsidian Creative Studio. All rights reserved. Personal use only — no resale, redistribution, sharing, sublicensing, or reposting of this tool or its content, in whole or in part, without prior written permission.</footer><div class="toast" id="toast">Copied</div>
-<script>const _d=document,_g=_d.getElementById.bind(_d);function _b(_v){const _l=`${_v.n1} (${_v.l1}). Keep the character exactly as described in every frame, no design changes, no outfit changes, no color changes.`,_a=[_v.a1,_v.a2,_v.a3],_o=[{title:"START-FRAME IMAGE PROMPT",text:`Opening frame. Location: ${_v.scene}. Character: ${_l} Camera: ${_v.camera}. Action: ${_a[0]}. Art style: ${_v.style}.`}];for(let _i=0;_i<3;_i++){const _h=_i===0?"Opening clip of a 3-clip sequence.":`Start from the last frame of clip ${_i} and continue the action with no cuts or resets, keeping the same positions, lighting and atmosphere.`;_o.push({title:`CLIP ${_i+1} PROMPT`,text:`${_h} Location: ${_v.scene}. Character: ${_l} Camera: ${_v.camera}. Action: ${_a[_i]}. Art style: ${_v.style}. End frame: character frozen mid-action in a clear final position, ready to continue.`})}return _o}let _c=[];async function _cp(_t){try{await navigator.clipboard.writeText(_t)}catch(_e){const _x=_d.createElement("textarea");_x.value=_t;_d.body.appendChild(_x);_x.select();_d.execCommand("copy");_x.remove()}const _z=_g("toast");_z.style.display="block";setTimeout(()=>_z.style.display="none",1400)}function _r(){const _v={n1:_g("n1").value,l1:_g("l1").value,scene:_g("scene").value,a1:_g("a1").value,a2:_g("a2").value,a3:_g("a3").value,camera:_g("camera").value,style:_g("style").value};_c=_b(_v);_g("outputs").innerHTML=_c.map((_o,_i)=>`<div class="row"><strong>${_o.title}</strong><button class="copy" data-i="${_i}">Copy</button></div><div class="out">${_o.text.replace(/</g,"&lt;")}</div>`).join("");_d.querySelectorAll("[data-i]").forEach(_e=>_e.onclick=()=>_cp(_c[+_e.dataset.i].text))}_g("build").onclick=_r;_g("copyAll").onclick=()=>_cp(_c.map(_o=>_o.title+"\n"+_o.text).join("\n\n"));_d.querySelectorAll("input,textarea,select").forEach(_e=>_e.addEventListener("input",_r));_r();if(typeof module!=="undefined")module.exports={buildLite:_b};</script></body></html>
+<!-- © 2026 Obsidian Creative Studio. All rights reserved. Personal use only — no resale, redistribution, sharing, sublicensing, or reposting of this tool or its content, in whole or in part, without prior written permission. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt Builder Lite (Free) — Obsidian Creator Shop</title>
+<meta name="description" content="Free lite character consistency prompt builder: 1 character, 3 chained clips. Full Creator Toolkit included in the Complete Creator Stack.">
+<meta name="copyright" content="Obsidian Creative Studio 2026. Personal use only; no resale or redistribution.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0f'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23e6b85c' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0f;
+  --surface: #12141b;
+  --surface-2: #181b24;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f3ee;
+  --muted: #a2a9b8;
+  --dim: #737b8c;
+  --gold: #e6b85c;
+  --gold-hover: #f0c975;
+  --green: #4ade80;
+  --green-soft: rgba(74, 222, 128, 0.12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+a { color: var(--gold); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(10, 11, 15, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.brand span { color: var(--gold); }
+.back-link {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: border-color 0.16s;
+}
+.back-link:hover { border-color: var(--gold); }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+.badge {
+  display: inline-block;
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 12px 0 8px;
+  line-height: 1.1;
+}
+.sub {
+  color: var(--muted);
+  margin: 0 0 28px;
+  max-width: 680px;
+  font-size: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .grid { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+.card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 16px 0 6px;
+}
+label:first-child { margin-top: 0; }
+input, textarea, select {
+  width: 100%;
+  background: #0b0d12;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+textarea { min-height: 72px; resize: vertical; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #110e05;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 13px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 46px;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+.btn:hover { background: var(--gold-hover); transform: translateY(-1px); }
+.btn.alt {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn.alt:hover { border-color: var(--gold); background: #1e222e; }
+.copy {
+  background: var(--surface-2);
+  color: var(--gold);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--gold); }
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.out-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.out {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: #0b0d12;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 14px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin: 8px 0 18px;
+  color: #dde4f0;
+}
+.tip {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 8px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.lock {
+  margin-top: 28px;
+  border: 1px solid rgba(230, 184, 92, 0.35);
+  background: linear-gradient(135deg, #171612 0%, #12141b 60%);
+  border-radius: 20px;
+  padding: 28px;
+}
+.lock h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: var(--text);
+}
+.lock p { color: var(--muted); margin: 0 0 14px; }
+.lock ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: #d6dce8;
+}
+.lock-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lock-alt {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--dim);
+  font-size: 13px;
+  text-align: center;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: #110e05;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  display: none;
+  z-index: 90;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">OBSIDIAN <span>SHOP</span></a>
+    <a class="back-link" href="index.html">← Back to Shop</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <span class="badge">Free Lite Tool</span>
+  <h1>Prompt Builder Lite</h1>
+  <p class="sub">Same character, every clip. Build a start frame plus 3 chained clip prompts for 1 character — free. Upgrade to the Complete Creator Stack for 2 characters, 6 clips, and the Fight Script Builder.</p>
+
+  <div class="grid">
+    <section class="card">
+      <label for="n1">Character name</label>
+      <input id="n1" value="Obsidian">
+
+      <label for="l1">Character lock — never changes</label>
+      <textarea id="l1">helmeted black segmented armor, glowing blue eyes, cape intact</textarea>
+
+      <label for="scene">Scene / location</label>
+      <input id="scene" value="rain-soaked rooftop at night">
+
+      <label for="a1">Clip 1 action</label>
+      <textarea id="a1">Obsidian lands on the rooftop and faces the camera, cape settling</textarea>
+
+      <label for="a2">Clip 2 action</label>
+      <textarea id="a2">Obsidian charges forward with a heavy strike</textarea>
+
+      <label for="a3">Clip 3 action</label>
+      <textarea id="a3">Obsidian powers up, blue energy crackling around the armor</textarea>
+
+      <label for="camera">Camera</label>
+      <select id="camera">
+        <option selected>wide establishing shot</option>
+        <option>medium shot</option>
+        <option>low angle hero shot</option>
+      </select>
+
+      <label for="style">Art style</label>
+      <select id="style">
+        <option selected>90s anime OVA, deep blacks, rich cel color, film grain</option>
+        <option>modern anime, clean lines, cinematic lighting</option>
+      </select>
+
+      <p style="margin:20px 0 0;"><button class="btn" id="build" type="button" style="width:100%;">Rebuild 3 Prompts</button></p>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:16px;">
+        <h2>Your Chained Prompts</h2>
+        <button class="copy" id="copyAll" type="button">Copy all</button>
+      </div>
+      <div id="outputs"></div>
+      <p class="tip"><strong>How to use:</strong> Generate Clip 1 from your start-frame image, screenshot its last frame, use that frame as Clip 2's start frame, and repeat for Clip 3.</p>
+    </section>
+  </div>
+
+  <section class="lock">
+    <h2>Want the Full Fight System?</h2>
+    <p>This free lite version proves the end-frame chain works. The <strong>Complete Creator Stack ($69)</strong> unlocks the full Creator Toolkit plus both Formula Kits:</p>
+    <ul>
+      <li><strong>2 characters</strong> with identity locks that never drift — hero vs. villain</li>
+      <li><strong>Up to 6 chained clips</strong> per fight sequence</li>
+      <li><strong>Fight Script Builder</strong> — outline, narration, and clip prompts in one click</li>
+      <li><strong>Negative prompt lock</strong> that stops redesigns, extra limbs, and watermarks</li>
+      <li><strong>Both Formula Kits included</strong> — YouTube Formula Kit ($29) + Avatar Formula Kit ($49)</li>
+    </ul>
+    <div class="lock-actions">
+      <a class="btn" href="https://payhip.com/b/Nuq1F" target="_blank" rel="noopener noreferrer">Buy Complete Creator Stack — $69 (Save $9)</a>
+      <a class="btn alt" href="index.html">See Everything in the Shop</a>
+    </div>
+    <p class="lock-alt">Or buy kits individually: <a href="https://payhip.com/b/VCYy3" target="_blank" rel="noopener noreferrer">YouTube Formula Kit ($29)</a> · <a href="https://payhip.com/b/DpsTb" target="_blank" rel="noopener noreferrer">Avatar Formula Kit ($49)</a></p>
+  </section>
+
+  <footer>© 2026 Obsidian Creative Studio. All rights reserved. Personal use only — no resale, redistribution, sharing, sublicensing, or reposting of this tool or its content, in whole or in part, without prior written permission.</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard ✓</div>
+
+<script>
+const _d = document, _g = _d.getElementById.bind(_d);
+function _b(_v) {
+  const _l = `${_v.n1} (${_v.l1}). Keep the character exactly as described in every frame, no design changes, no outfit changes, no color changes.`,
+    _a = [_v.a1, _v.a2, _v.a3],
+    _o = [{
+      title: "START-FRAME IMAGE PROMPT",
+      text: `Opening frame. Location: ${_v.scene}. Character: ${_l} Camera: ${_v.camera}. Action: ${_a[0]}. Art style: ${_v.style}.`
+    }];
+  for (let _i = 0; _i < 3; _i++) {
+    const _h = _i === 0
+      ? "Opening clip of a 3-clip sequence."
+      : `Start from the last frame of clip ${_i} and continue the action with no cuts or resets, keeping the same positions, lighting and atmosphere.`;
+    _o.push({
+      title: `CLIP ${_i + 1} PROMPT`,
+      text: `${_h} Location: ${_v.scene}. Character: ${_l} Camera: ${_v.camera}. Action: ${_a[_i]}. Art style: ${_v.style}. End frame: character frozen mid-action in a clear final position, ready to continue.`
+    });
+  }
+  return _o;
+}
+let _c = [];
+async function _cp(_t) {
+  try {
+    await navigator.clipboard.writeText(_t);
+  } catch (_e) {
+    const _x = _d.createElement("textarea");
+    _x.value = _t;
+    _d.body.appendChild(_x);
+    _x.select();
+    _d.execCommand("copy");
+    _x.remove();
+  }
+  const _z = _g("toast");
+  _z.style.display = "block";
+  setTimeout(() => _z.style.display = "none", 1500);
+}
+function _r() {
+  const _v = {
+    n1: _g("n1").value,
+    l1: _g("l1").value,
+    scene: _g("scene").value,
+    a1: _g("a1").value,
+    a2: _g("a2").value,
+    a3: _g("a3").value,
+    camera: _g("camera").value,
+    style: _g("style").value
+  };
+  _c = _b(_v);
+  _g("outputs").innerHTML = _c.map((_o, _i) =>
+    `<div class="row"><strong class="out-label">${_o.title}</strong><button class="copy" type="button" data-i="${_i}">Copy</button></div><div class="out">${_o.text.replace(/</g, "&lt;")}</div>`
+  ).join("");
+  _d.querySelectorAll("[data-i]").forEach(_e => _e.onclick = () => _cp(_c[+_e.dataset.i].text));
+}
+_g("build").onclick = _r;
+_g("copyAll").onclick = () => _cp(_c.map(_o => _o.title + "\n" + _o.text).join("\n\n"));
+_d.querySelectorAll("input,textarea,select").forEach(_e => _e.addEventListener("input", _r));
+_r();
+if (typeof module !== "undefined") module.exports = { buildLite: _b };
+</script>
+</body>
+</html>
