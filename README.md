@@ -1,6 +1,6 @@
 # Obsidian Creator Shop
 
-Official storefront for **Obsidian Creative Studio** (by [aiArtist](https://www.youtube.com/@1aiartist)) — instant-download AI video Formula Kits, beginner-friendly AI books, free interactive prompt tools, and Obsidian AI Studio.
+Official storefront for **Obsidian Creative Studio** (by [aiArtist](https://www.youtube.com/@1aiartist)) — kits, books, and tools to help you **start creating content whether you use AI or not**. The planning, posting, and video systems work for phone/camera creators too; AI tools are optional, not required.
 
 **Live Storefront:** https://the1obsidian.github.io/obsidian-shop/
 
