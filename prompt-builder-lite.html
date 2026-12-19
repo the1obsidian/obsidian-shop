@@ -300,9 +300,62 @@ footer {
   display: none;
   z-index: 90;
 }
+
+/* ===== Premium scroll-driven layer 2026-12-19 (style/motion only) ===== */
+html{overflow-x:clip}
+body{overflow-x:clip}
+body.settled .hero h1 .w,body.settled .wrap>h1 .w,body.settled .hero-sub,body.settled .hero-actions,body.settled .trust-strip,body.settled .hero-kicker{opacity:1!important;transform:none!important;animation:none!important}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),#fff2cf,var(--gold));z-index:200;pointer-events:none;will-change:transform}
+.wrap{position:relative}.hero{position:relative;overflow:hidden;padding:clamp(56px,9vw,104px) 0 clamp(40px,6vw,64px)}
+.hero::before{content:"";position:absolute;inset:-20% -10%;background:radial-gradient(640px 340px at 18% 8%,rgba(230,184,92,.16),transparent 65%),radial-gradient(560px 320px at 86% 20%,rgba(96,120,255,.10),transparent 65%);pointer-events:none}
+.giant-outline{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(84px,17vw,238px);line-height:1;letter-spacing:.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(230,184,92,.20);pointer-events:none;user-select:none;will-change:transform}
+.hero-inner{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,7.2vw,76px);line-height:1.02}
+.hero h1 .w{display:inline-block;animation:wordIn .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms);will-change:transform,opacity}
+@keyframes wordIn{from{opacity:0;transform:translateY(26px) rotate(1.2deg)}to{opacity:1;transform:none}}
+
+.hero-sub,.hero-actions,.trust-strip,.hero-kicker{animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-kicker{animation-delay:.05s}.hero-sub{animation-delay:.45s}.hero-actions{animation-delay:.58s}.trust-strip{animation-delay:.7s}
+
+.marquee{overflow:hidden;border-bottom:1px solid var(--border);background:rgba(230,184,92,.05);padding:13px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform}
+.marquee span{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.16em;font-size:13px;text-transform:uppercase;color:var(--muted);padding:0 18px}
+.marquee b{color:var(--gold)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms);will-change:transform,opacity}
+.reveal.in{opacity:1;transform:none}
+.section-head h2{font-size:clamp(30px,4.4vw,44px)}
+.card,.panel,.featured-bundle{transition:border-color .25s ease,transform .35s cubic-bezier(.2,.7,.2,1),background .25s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.42)}
+.cover-stage img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .cover-stage img{transform:scale(1.045)}
+.featured-bundle{position:relative;overflow:hidden;will-change:transform}
+.featured-bundle::after{content:"";position:absolute;inset:0;background:radial-gradient(520px 240px at var(--mx,80%) var(--my,0%),rgba(230,184,92,.14),transparent 65%);pointer-events:none}
+.btn-primary{box-shadow:0 10px 28px rgba(230,184,92,.22)}
+.mobile-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -14px 34px rgba(0,0,0,.45)}
+@media (max-width:720px){.hero h1{font-size:clamp(38px,11vw,52px)}.giant-outline{font-size:26vw;top:22px}}
+@media (prefers-reduced-motion:reduce){
+ .hero h1 .w,.hero-sub,.hero-actions,.trust-strip,.hero-kicker,.reveal{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+ .marquee-track{animation:none!important}
+ #scroll-progress{display:none}
+}
+
+.wrap{overflow:hidden;padding-top:clamp(44px,7vw,76px)}
+.wrap>h1{font-size:clamp(40px,7vw,68px);line-height:1.02;position:relative;z-index:1}
+.wrap>h1 .w{display:inline-block;animation:wordIn .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+
+.badge,.sub{position:relative;z-index:1}
+.mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(10,11,15,.96);backdrop-filter:blur(14px);border-top:1px solid var(--border-strong);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -14px 34px rgba(0,0,0,.45)}
+.mobile-bar .btn{flex:1;min-height:46px;padding:10px 12px;font-size:14px}
+@media (max-width:720px){.mobile-bar{display:flex}body{padding-bottom:84px}.wrap>h1{font-size:clamp(38px,11vw,52px)}}
+@media (prefers-reduced-motion:reduce){.wrap>h1 .w{opacity:1!important;transform:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
+<!-- premium-all-2026-12-19: scroll progress, hero word reveal, parallax outline, marquee, reveal-on-enter, sticky mobile CTA -->
+<div id="scroll-progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="nav-inner">
@@ -312,6 +365,7 @@ footer {
 </header>
 
 <div class="wrap">
+  <div class="giant-outline" aria-hidden="true">PROMPT</div>
   <span class="badge">Free Lite Tool</span>
   <h1>Prompt Builder Lite</h1>
   <p class="sub">Same character, every clip. Build a start frame plus 3 chained clip prompts for 1 character — free. Upgrade to the Complete Creator Stack for 2 characters, 6 clips, and the Fight Script Builder.</p>
@@ -382,6 +436,8 @@ footer {
   <footer>© 2026 Obsidian Creative Studio. All rights reserved. Personal use only — no resale, redistribution, sharing, sublicensing, or reposting of this tool or its content, in whole or in part, without prior written permission.</footer>
 </div>
 
+<div class="mobile-bar"><a class="btn" href="https://payhip.com/b/Nuq1F" target="_blank" rel="noopener noreferrer">Complete Stack — $69</a><a class="btn alt" href="index.html">Back to Shop</a></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard ✓</div>
 
 <script>
@@ -443,5 +499,61 @@ _d.querySelectorAll("input,textarea,select").forEach(_e => _e.addEventListener("
 _r();
 if (typeof module !== "undefined") module.exports = { buildLite: _b };
 </script>
+
+<script>
+/* Premium scroll-driven layer 2026-12-19: transform/opacity only, rAF-throttled */
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var h1 = document.querySelector('.hero h1, .wrap > h1');
+  if(h1 && !reduced){
+    h1.setAttribute('aria-label', h1.textContent.trim());
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.innerHTML = words.map(function(w,i){return '<span class="w" style="--i:'+i+'" aria-hidden="true">'+w+'</span>';}).join(' ');
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('loaded');});});setTimeout(function(){document.body.classList.add('loaded');},60);setTimeout(function(){document.body.classList.add('settled');},1700);
+  var bar = document.getElementById('scroll-progress');
+  var outline = document.querySelector('.giant-outline');
+  var hero = document.querySelector('.hero');
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || 0;
+    if(bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y/max) : 0) + ')';
+    if(outline && !reduced && y < window.innerHeight * 1.2){
+      outline.style.transform = 'translateX(calc(-50% + ' + (y * 0.22) + 'px)) translateY(' + (y * 0.28) + 'px)';
+    }
+    if(hero && !reduced && y < window.innerHeight){
+      hero.style.setProperty('--py', y + 'px');
+    }
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight * 0.92 && r.bottom > 0) el.classList.add('in');
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  update();
+  if(!reduced && 'IntersectionObserver' in window){
+    var els = document.querySelectorAll('.section-head,.card,.panel,.featured-bundle,.faq-list details,.lock,.wrap .grid > .card');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(el,i){ el.classList.add('reveal'); el.style.setProperty('--d', i % 3); io.observe(el); });
+  }
+  var feat = document.querySelector('.featured-bundle');
+  if(feat && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    feat.addEventListener('pointermove', function(e){
+      var r = feat.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      feat.style.setProperty('--mx', (x*100)+'%'); feat.style.setProperty('--my', (y*100)+'%');
+      feat.style.transform = 'perspective(1100px) rotateX(' + ((0.5-y)*2.4) + 'deg) rotateY(' + ((x-0.5)*2.4) + 'deg)';
+    });
+    feat.addEventListener('pointerleave', function(){ feat.style.transform = ''; });
+  }
+})();
+</script>
+
 </body>
 </html>
