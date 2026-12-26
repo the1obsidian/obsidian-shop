@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsidian Fight Formula — Two Fighters. One Formula.</title>
+<meta name="description" content="Direct every beat of your AI anime fight. Fight templates, camera vault, character lock and an offline prompt builder. Lite free, Pro $29 launch.">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#080E1B;color:#DCE9F7;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{color:#fff;line-height:1.08}
+a{color:#83CAFF}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{position:relative;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,27,.25),rgba(8,14,27,.55) 55%,#080E1B 96%)}
+.hero .inner{position:relative;padding-top:120px;padding-bottom:64px;width:100%}
+.pill{display:inline-block;background:#83CAFF;color:#080E1B;font-weight:800;letter-spacing:.12em;font-size:12px;padding:8px 16px;border-radius:999px}
+.hero h1{font-size:clamp(42px,8vw,88px);max-width:12ch;margin:20px 0 14px}
+.hero h1 em{color:#83CAFF;font-style:normal}
+.hero p{font-size:clamp(17px,2.4vw,21px);max-width:56ch;color:#C7D8EE}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:16px 28px;border-radius:14px;font-weight:800;text-decoration:none;font-size:17px}
+.btn.primary{background:linear-gradient(135deg,#83CAFF,#6241CC);color:#fff;box-shadow:0 12px 34px rgba(98,65,204,.45)}
+.btn.ghost{border:1px solid #83CAFF;color:#83CAFF;background:rgba(8,14,27,.55)}
+.tbd{font-size:12px;opacity:.75;display:block;margin-top:6px;font-weight:600}
+section{padding:72px 0}
+h2{font-size:clamp(30px,5vw,48px);margin-bottom:14px}
+.lead{color:#AFC6E2;font-size:18px;max-width:64ch}
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
+.beat{background:linear-gradient(160deg,rgba(131,202,255,.10),rgba(98,65,204,.12));border:1px solid rgba(131,202,255,.25);border-radius:20px;padding:26px}
+.beat b{color:#83CAFF;letter-spacing:.14em;font-size:12px}
+.beat h3{margin:10px 0 8px;font-size:22px}
+.beat p{color:#B9CCE4}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.split img{width:100%;border-radius:22px;border:1px solid rgba(131,202,255,.3)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;margin-top:36px}
+.tier{background:#0C1626;border:1px solid rgba(131,202,255,.22);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.tier.featured{border:2px solid #83CAFF;background:linear-gradient(170deg,rgba(98,65,204,.28),#0C1626 60%);transform:translateY(-8px)}
+.tier .name{letter-spacing:.16em;font-weight:800;color:#83CAFF;font-size:13px}
+.tier .price{font-size:44px;font-weight:900;color:#fff;margin:10px 0 2px}
+.tier .price small{font-size:16px;color:#AFC6E2;font-weight:600}
+.tier ul{list-style:none;padding:0;margin:16px 0 24px;flex:1}
+.tier li{padding:7px 0 7px 26px;position:relative;color:#C7D8EE}
+.tier li:before{content:"✓";position:absolute;left:0;color:#83CAFF;font-weight:900}
+.tier .btn{text-align:center}
+.tag{align-self:flex-start;background:#6241CC;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px}
+th,td{padding:13px 12px;border-bottom:1px solid rgba(131,202,255,.16);text-align:left}
+th{color:#fff}td.y{color:#83CAFF;font-weight:800}td.n{color:#5E7391}
+.scrollx{overflow-x:auto}
+details{background:#0C1626;border:1px solid rgba(131,202,255,.2);border-radius:16px;padding:20px 24px;margin-top:14px}
+summary{color:#fff;font-weight:800;cursor:pointer;font-size:17px}
+details p{margin-top:10px;color:#B9CCE4}
+.final{text-align:center;background:radial-gradient(60% 120% at 50% 0%,rgba(98,65,204,.4),transparent)}
+footer{padding:36px 0 54px;color:#7E96B5;font-size:14px;text-align:center}
+.reveal{opacity:0;transform:translateY(28px)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style></head><body>
+
+<header class="hero">
+<img class="bg" src="fight-formula-assets/hero-rivals.jpg" alt="Two anime fighters facing off on a neon rooftop">
+<div class="shade"></div>
+<div class="inner wrap">
+<span class="pill">OBSIDIAN FIGHT FORMULA</span>
+<h1>Two fighters. <em>One formula.</em> Direct every beat.</h1>
+<p>Why does the second punch land when the first one missed? Give your fighters a reason to adapt. Plan the opening move, the camera angle, and the counter that changes the fight.</p>
+<div class="cta">
+<a class="btn primary" href="https://payhip.com/b/XPmVE">Get Pro — $29 launch</a>
+<a class="btn ghost" href="https://payhip.com/b/FclBw">Try Lite free</a>
+</div>
+</div></header>
+
+<section><div class="wrap reveal">
+<h2>See the formula in action</h2>
+<p class="lead">A guard cuts off a courier at the train doors. The courier repeats the same long step, then plants early. The guard overshoots. The camera pulls back inside the train as the courier boards. Three beats, one clear win.</p>
+<div class="beats">
+<div class="beat"><b>BEAT 1 — SETUP</b><h3>The cut-off</h3><p>Establish both fighters, the space, and what each one wants. One clear opening move.</p></div>
+<div class="beat"><b>BEAT 2 — ADAPT</b><h3>The read</h3><p>Your fighter notices the pattern and changes timing, angle, or distance. This is where fights turn.</p></div>
+<div class="beat"><b>BEAT 3 — PAYOFF</b><h3>The counter</h3><p>The adapted move lands because the setup earned it — and the camera sells the win.</p></div>
+</div></div></section>
+
+<section><div class="wrap split reveal">
+<img src="fight-formula-assets/storyboard.jpg" alt="Storyboard panels of an anime fight sequence">
+<div>
+<h2>Inside the builder</h2>
+<p class="lead">Choose your fighters, location, and outcome. Pick a sequence from 15 to 60 seconds. Copy your brief into an AI chat with your references — then take the resulting prompt into your preferred video tool.</p>
+<p class="lead" style="margin-top:14px">Pro and Ultimate include the offline Builder with storyboard mode: character lock, impact, frame, and continuation prompts, plus troubleshooting when a render goes sideways.</p>
+</div></div></section>
+
+<section id="tiers"><div class="wrap reveal">
+<h2>Pick your tier</h2>
+<p class="lead">Start free. Upgrade when your fights need a director. Every tier includes the Start Here guide. Instant download.</p>
+<div class="tiers">
+<div class="tier"><div class="name">LITE</div><div class="price">Free</div>
+<ul><li>Basic 3-beat generator</li><li>3 fight templates</li><li>Start Here guide</li></ul>
+<a class="btn ghost" href="https://payhip.com/b/FclBw">Try Lite free</a></div>
+
+<div class="tier"><div class="name">CREATOR</div><div class="price">$19</div>
+<ul><li>Master Fight Generator</li><li>Cinematic Camera Vault — 40 techniques</li><li>10 fight templates</li><li>Start Here guide</li></ul>
+<a class="btn ghost" href="https://payhip.com/b/ceXxi">Get Creator — $19</a></div>
+
+<div class="tier featured"><span class="tag">MOST POPULAR</span><div class="name">PRO</div>
+<div class="price">$29 <small>launch · $39 regular</small></div>
+<ul><li>Everything in Creator</li><li>25 fight templates</li><li>Offline Builder + storyboard mode</li><li>Fighting Style Vault — 30 style cues</li><li>Character Lock System</li><li>Frame + Continuation generators</li><li>Impact &amp; Effects Vault</li><li>Troubleshooting guide</li></ul>
+<a class="btn primary" href="https://payhip.com/b/XPmVE">Get Pro — $29</a></div>
+
+<div class="tier"><div class="name">ULTIMATE</div><div class="price">$69</div>
+<ul><li>Everything in Pro</li><li>3 director presets</li><li>2 annotated scene breakdowns</li></ul>
+<a class="btn ghost" href="https://payhip.com/b/f5KNW">Get Ultimate — $69</a></div>
+</div>
+
+<div class="scrollx"><table>
+<tr><th>What's inside</th><th>Lite</th><th>Creator</th><th>Pro</th><th>Ultimate</th></tr>
+<tr><td>3-beat generator</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Master Fight Generator</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Fight templates</td><td>3</td><td>10</td><td>25</td><td>25</td></tr>
+<tr><td>Camera Vault (40 techniques)</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Offline Builder + storyboard</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Character Lock / Frame / Continuation</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+<tr><td>Director presets + breakdowns</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+</table></div>
+</div></section>
+
+<section><div class="wrap split reveal">
+<div>
+<h2>Never post the raw render</h2>
+<p class="lead">The formula plans the fight. The vaults finish it — impact frames, effects cues, and continuation prompts so clip two starts exactly where clip one ended.</p>
+</div>
+<img src="fight-formula-assets/polished.jpg" alt="Polished armored anime hero, final render quality">
+</div></section>
+
+<section><div class="wrap reveal">
+<h2>Questions</h2>
+<details><summary>What do I need?</summary><p>A browser for the offline builder in Pro and Ultimate, an AI chat for prompt writing, and a separate tool to render video. No video credits are included.</p></details>
+<details><summary>Does it work with my video tool?</summary><p>The formula produces a director's brief and prompt you take into your preferred AI video tool. Clip length and results depend on the model you render with.</p></details>
+<details><summary>How do I get it?</summary><p>Instant digital download after checkout. Each tier is its own ZIP — unzip on phone or computer and start with the Start Here guide.</p></details>
+<details><summary>Is Lite really free?</summary><p>Yes. The basic 3-beat generator and 3 templates, free — so you can feel the formula before you pay for the full system.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap reveal">
+<h2>Ready to render?</h2>
+<p class="lead" style="margin:auto">Plan the fight here. Render it in Obsidian AI Studio — no subscription clock, credits never expire.</p>
+<div class="cta" style="justify-content:center">
+<a class="btn primary" href="https://obsidianaistudio.pages.dev/">Open Obsidian AI Studio</a>
+<a class="btn ghost" href="https://payhip.com/b/XPmVE">Get Fight Formula Pro</a>
+</div></div></section>
+
+<footer>Obsidian Fight Formula © 2026 Obsidian Creative Studio. Personal use only — no resale or redistribution. Digital product; results depend on your video model and prompts.</footer>
+
+<script src="fight-formula-assets/gsap.min.js"></script>
+<script>
+if(window.gsap){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+   gsap.to(e.target,{opacity:1,y:0,duration:.9,ease:"power3.out"});io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ let ticking=false;
+ addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{
+   const y=scrollY; if(y<innerHeight) gsap.set(".hero img.bg",{y:y*.22}); ticking=false})}});
+}else{document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"})}
+</script>
+</body></html>
